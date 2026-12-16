@@ -45,9 +45,9 @@ public class BigBrainRendererEvents {
     @SubscribeEvent
     public static void registerRenderStateModifiers(RegisterRenderStateModifiersEvent event) {
         event.registerEntityModifier(new TypeToken<ArmadilloRenderer>() {
-        }, (entity, state) -> state.setRenderData(CRACK_LAYER, entity.getExistingDataOrNull(BigBrainCapabilities.SHELL_HEALTH.get())));
+        }, (entity, state) -> state.setRenderData(CRACK_LAYER, entity.getExistingData(BigBrainCapabilities.SHELL_HEALTH.get()).orElse(0)));
         event.registerEntityModifier(new TypeToken<HuskRenderer>() {
-        }, (entity, state) -> state.setRenderData(BURROWING, entity.getExistingDataOrNull(BigBrainCapabilities.BURROWING.get())));
+        }, (entity, state) -> state.setRenderData(BURROWING, entity.getExistingData(BigBrainCapabilities.BURROWING.get()).orElse(false)));
         event.registerEntityModifier(new TypeToken<IllagerRenderer<AbstractIllager, IllagerRenderState>>() {
         }, (entity, state) -> {
             state.setRenderData(OFFHAND_STACK, entity.getOffhandItem());
