@@ -38,7 +38,7 @@ jobs:
           files-primary: build/libs/!(*-@(javadoc|sources)).jar
           version-type: release
           loaders: neoforge
-          game-versions: 26.3.0
+          game-versions: 26.4.0
           java: 25
           name: ""
           changelog-file: changelog-1.21.*

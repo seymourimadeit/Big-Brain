@@ -146,7 +146,7 @@ public class BigBrainEvents {
                     spawnRunningEffectsWhileCharging(entity);
                     if (entity.getRandom().nextInt(10) == 0) {
                         BlockState onState = husk.getBlockStateOn();
-                        husk.playSound(onState.getSoundType(husk.level(), husk.blockPosition(), husk).getBreakSound());
+                        husk.playSound(onState.getSounds(husk.level(), husk.blockPosition(), husk).breakSound().get());
                     }
                 }
             }

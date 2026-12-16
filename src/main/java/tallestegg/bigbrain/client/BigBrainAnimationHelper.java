@@ -20,7 +20,7 @@ import net.minecraft.world.item.SpyglassItem;
 public class BigBrainAnimationHelper {
     public static void zoomInAnimRight(ModelPart armPart, ModelPart head, InteractionHand hand, IllagerRenderState entityIn, HumanoidArm arm) {
         if (checkIfUsingSpyglass(entityIn, hand)) {
-            armPart.xRot = Mth.clamp(head.xRot - 1.9198622F - (entityIn.isCrouching ? 0.2617994F : 0.0F),
+            armPart.xRot = Math.clamp(head.xRot - 1.9198622F - (entityIn.isCrouching ? 0.2617994F : 0.0F),
                     -2.4F, 3.3F);
             armPart.yRot = head.yRot - 0.2617994F;
         }
@@ -28,7 +28,7 @@ public class BigBrainAnimationHelper {
 
     public static void zoomInAnimLeft(ModelPart armPart, ModelPart head, InteractionHand hand, IllagerRenderState entityIn, HumanoidArm arm) {
         if (checkIfUsingSpyglass(entityIn, hand)) {
-            armPart.xRot = Mth.clamp(head.xRot - 1.9198622F - (entityIn.isCrouching ? 0.2617994F : 0.0F),
+            armPart.xRot = Math.clamp(head.xRot - 1.9198622F - (entityIn.isCrouching ? 0.2617994F : 0.0F),
                     -2.4F, 3.3F);
             armPart.yRot = head.yRot + 0.2617994F;
         }
@@ -47,7 +47,7 @@ public class BigBrainAnimationHelper {
         if (render.getParentModel() instanceof HeadedModel headedModel) {
             ModelPart head = headedModel.getHead();
             float previousXRot = head.xRot;
-            head.xRot = Mth.clamp(head.xRot, (float) (-Math.PI / 6), (float) (Math.PI / 2));
+            head.xRot = Math.clamp(head.xRot, (float) (-Math.PI / 6), (float) (Math.PI / 2));
             head.translateAndRotate(poseStack);
             head.xRot = previousXRot;
             CustomHeadLayer.translateToHead(poseStack, CustomHeadLayer.Transforms.DEFAULT);
