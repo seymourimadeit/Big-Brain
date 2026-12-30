@@ -19,7 +19,6 @@ import net.minecraft.world.entity.ai.goal.AvoidEntityGoal;
 import net.minecraft.world.entity.ai.goal.RangedBowAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
-import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.ai.util.GoalUtils;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.armadillo.Armadillo;
@@ -71,8 +70,6 @@ import tallestegg.bigbrain.common.capabilities.BigBrainCapabilities;
 import tallestegg.bigbrain.common.entity.ai.goals.*;
 import tallestegg.bigbrain.networking.BurrowingCapabilityPacket;
 import tallestegg.bigbrain.networking.ShellHealthPacket;
-
-import java.util.function.Predicate;
 
 @EventBusSubscriber(modid = BigBrain.MODID)
 public class BigBrainEvents {
@@ -214,9 +211,14 @@ public class BigBrainEvents {
                 }
             }
             if (BigBrainConfig.COMMON.bowAiNew.get()) {
-                if (!BigBrainConfig.COMMON.bowAiBlackList.get().contains(entity.getEncodeId()) && creature.goalSelector.getAvailableGoals().stream().anyMatch(wrappedGoal -> wrappedGoal.getGoal() instanceof RangedBowAttackGoal<?>)) {
-                    creature.goalSelector.addGoal(2, new NewBowAttackGoal(creature, 1.55D, 20, 15.0F));
-                    creature.goalSelector.getAvailableGoals().removeIf((p_25367_) -> p_25367_.getGoal() instanceof RangedBowAttackGoal<?>);
+                if (!BigBrainConfig.COMMON.bowAiBlackList.get().contains(entity.getEncodeId())) {
+                    creature.goalSelector.getAvailableGoals().removeIf(w -> {
+                        if (w.getGoal() instanceof RangedBowAttackGoal<?>) {
+                            creature.goalSelector.addGoal(w.getPriority(), new NewBowAttackGoal(creature, 1.55D, 20, 15.0F));
+                            return true;
+                        }
+                        return false;
+                    });
                 }
             }
             if (entity instanceof PolarBear polar) {

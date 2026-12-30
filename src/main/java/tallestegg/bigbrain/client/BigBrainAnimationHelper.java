@@ -36,8 +36,12 @@ public class BigBrainAnimationHelper {
 
     public static boolean checkIfUsingSpyglass(IllagerRenderState entityIn, InteractionHand hand) {
         ItemStack offhandStack = entityIn.getRenderData(BigBrainRendererEvents.OFFHAND_STACK);
-        int useTicks = entityIn.getRenderData(BigBrainRendererEvents.STACK_USE_TICKS); // IllagerRenderState doesn't correctly input this value
+        if (entityIn.getRenderData(BigBrainRendererEvents.STACK_USE_TICKS) == null)
+            return false;
+        int useTicks = entityIn.getRenderData(BigBrainRendererEvents.STACK_USE_TICKS).intValue(); // IllagerRenderState doesn't correctly input this value
         InteractionHand correctHand = entityIn.getRenderData(BigBrainRendererEvents.CORRECT_USE_ITEM_HAND);
+        if (offhandStack == null || correctHand == null)
+            return false;
         return useTicks > 0 && offhandStack.getItem() instanceof SpyglassItem && (hand == InteractionHand.OFF_HAND && correctHand == InteractionHand.OFF_HAND);
     }
 
