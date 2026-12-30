@@ -1,1 +1,2 @@
 CHANGELOG:
+[CHANGE] fix #84 adds correct null checks to spyglass animation helper
